@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Erdos482Stoll.Defs
-public import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -65,7 +65,7 @@ theorem stoll_explicit_proof (g : ℕ) (hg : 2 ≤ g) (t : ℝ)
     | succ k ih =>
       have h_odd : generalRecurrence g a b ε (2 * k + 1) = S k := by
         have hev : Even (2 * k) := even_two_mul k
-        rw [generalRecurrence, if_pos hev, ih]
+        rw [generalRecurrence, ite_eq_left hev, ih]
         rw [Int.floor_eq_iff]
         have hSb : (S k : ℝ) * b = t * (g : ℝ) ^ k + (g : ℝ) ^ (k + 1) - t - (g : ℝ) := by
           dsimp only [b]
@@ -110,7 +110,7 @@ theorem stoll_explicit_proof (g : ℕ) (hg : 2 ≤ g) (t : ℝ)
       have hnot_ev : ¬ Even (2 * k + 1) := by
         rw [Nat.not_even_iff_odd]
         exact odd_two_mul_add_one k
-      rw [h2k2, generalRecurrence, if_neg hnot_ev, h_odd]
+      rw [h2k2, generalRecurrence, ite_eq_right hnot_ev, h_odd]
       have harg : b * ((S k : ℝ) + 1 / ((g : ℝ) - 1)) =
           t * (g : ℝ) ^ (k + 1) / (g : ℝ) + (((g : ℤ) ^ (k + 1) : ℤ) : ℝ) := by
         have hmul : b * ((S k : ℝ) + 1 / ((g : ℝ) - 1)) =

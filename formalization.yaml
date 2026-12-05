@@ -8,9 +8,12 @@ project:
     differences read off the binary digits of sqrt 2. Stoll (2005, Theorem
     1.3) gave, for every base g >= 2 and every normalized real t in [1, g),
     explicit coefficients a = g/((g-1)(t+g)) and b = (g-1)(t+g) such that the
-    differences u_{2n+2} - g u_{2n} of the two-step floor recurrence are the
-    base-g digits of t, for every parameter -1/g <= epsilon < (g+1)(g-2)/g.
-    This project proves that theorem in Lean 4 with Mathlib.
+    differences u_{2n+2} - g u_{2n} of the two-step floor recurrence equal the
+    base-g digits floor(t g^n) - g floor(t g^n / g) of t, for every parameter
+    -1/g <= epsilon < (g+1)(g-2)/g and every n >= 0. This repository proves
+    that statement in Lean 4 with Mathlib in the exact 0-indexed
+    floor-difference formulation Erdos482.erdos_482.variants.stoll_explicit of
+    google-deepmind/formal-conjectures.
   authors:
     - "Alp Albayrak"
   license: "Apache-2.0"
@@ -25,8 +28,9 @@ sources:
   - title: "On families of nonlinear recurrences related to digits"
     authors:
       - "Thomas Stoll"
-    id: "J. Integer Seq. 8 (2005), Article 05.3.2"
-    type: "article"
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL8/Stoll/stoll56.html"
+    type: "paper"
+    location: "J. Integer Seq. 8 (2005), Article 05.3.2, Theorem 1.3"
     relationship: "independently-proves"
     note: >-
       Theorem 1.3 of this paper is the statement proved here. The Lean proof
@@ -35,22 +39,12 @@ sources:
       and has not been compared line by line with the published argument.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "FormalConjectures/ErdosProblems/482.lean in google-deepmind/formal-conjectures"
-    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/482.lean"
-    type: "formalization"
-    relationship: "other"
-    note: >-
-      The definition generalRecurrence and the statement of
-      Erdos482.erdos_482.variants.stoll_explicit are copied verbatim from this
-      file, where the theorem is stated without proof.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
   - title: "Erdős Problem 482"
     contributors:
       - name: "Thomas Bloom"
         role: "maintainer of erdosproblems.com"
     id: "https://www.erdosproblems.com/482"
-    type: "web page"
+    type: "other"
     relationship: "background"
     note: >-
       Problem statement and references to the work of Graham and Pollak and
@@ -58,19 +52,49 @@ sources:
     license: "unknown"
     author_endorsement: "n/a"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/482.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the recurrence definition
+      Erdos482.generalRecurrence and the unproved target statement
+      Erdos482.erdos_482.variants.stoll_explicit solved in this repository.
+  - id: "https://github.com/gotrevor/lean-gallery/blob/main/LeanGallery/NumberTheory/Erdos482/General/Thm13Closed.lean"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 proof of Stoll's Theorem 1.3 (thm13_closed, thm13_digits,
+      and digit_recon), formulated for n >= 1 using 1-indexed recurrence gaps
+      gu(2n) - g * gu(2n - 2) (where gu m = u_{m+1}) and Mathlib's
+      Real.digits rather than the verbatim 0-indexed floor-difference
+      declaration Erdos482.erdos_482.variants.stoll_explicit of
+      google-deepmind/formal-conjectures. Zero code was copied from
+      gotrevor/lean-gallery.
+  - id: "https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos482.lean"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 proof (erdos_482) of the original sqrt 2 Graham-Pollak
+      recurrence and Stoll's binary (g = 2) specialization (stollBinary for
+      1 <= t < 2), without general base g >= 2. Zero code was copied from
+      plby/lean-proofs.
 
 status:
   scope: >-
-    Proved: Stoll's Theorem 1.3 as stated in formal-conjectures (for every
-    g >= 2, 1 <= t < g and -1/g <= epsilon < (g+1)(g-2)/g, with the explicit
-    a and b, the even-index differences equal the base-g digit
-    floor(t g^n) - g floor(t g^n / g) for every n). Not formalized here: the
-    existence statement stoll_general, the binary construction and the
-    original sqrt 2 problem.
+    Proved: Stoll's Theorem 1.3 in the exact 0-indexed floor-difference
+    formulation Erdos482.erdos_482.variants.stoll_explicit of
+    google-deepmind/formal-conjectures (for every g >= 2, 1 <= t < g and
+    -1/g <= epsilon < (g+1)(g-2)/g, with the explicit a and b, the even-index
+    differences equal floor(t g^n) - g floor(t g^n / g) for every n >= 0).
+    Stoll's Theorem 1.3 was previously formalized in Lean 4 in
+    gotrevor/lean-gallery using a 1-indexed Real.digits formulation for
+    n >= 1, and the base-2 case was formalized in plby/lean-proofs; not
+    formalized here are the existence statement stoll_general, the binary
+    construction binary_explicit, and the original sqrt 2 problem.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
 
 automation:
   methods:
@@ -80,7 +104,8 @@ automation:
       tool_setup: >-
         AI coding agents wrote all Lean source and iterated against the Lean
         compiler; a Claude Code agent then moved the proof to this repository
-        in the Palomar layout and rebuilt it with Lean v4.37.0-rc1. No human
+        in the Palomar layout and rebuilt it with Lean v4.37.0-rc1, and a
+        Gemini agent applied metadata and compiler-warning fixes. No human
         edited the Lean source.
       cost:
         wall_time: "not tracked"
@@ -98,16 +123,31 @@ automation:
 
 fidelity:
   divergences: >-
-    None: the definition and the statement are verbatim from formal-conjectures.
+    Identical verbatim to Erdos482.generalRecurrence and
+    Erdos482.erdos_482.variants.stoll_explicit in
+    google-deepmind/formal-conjectures (importing Mathlib directly in
+    Challenge.lean instead of FormalConjecturesUtil). Relative to Stoll (2005,
+    Theorem 1.3), the recurrence is shifted from 1-indexing (u_1 = 1) to
+    0-indexing (u_0 = 1), restricted directly to normalized t in [1, g) rather
+    than scaling arbitrary positive w > 0, and expresses the n-th base-g digit
+    (for n >= 0) via the terminating floor difference
+    floor(t g^n) - g floor(t g^n / g).
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "none"
+    - "Gemini (Google)"
+    - "Kimi (Moonshot AI)"
   notes: >-
-    Statements were compared textually with formal-conjectures at the commit
-    cited above. The theorem depends only on propext, Classical.choice and
-    Quot.sound. No human mathematical review has been done.
+    Statements were compared character-for-character with formal-conjectures
+    at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, and independent AI
+    agent referee passes checked edge cases (n = 0, terminating g-adic
+    expansions, and sharpness of both endpoints of epsilon), prior Lean 4
+    formalizations, and metadata alignment. lake comparator from Lean
+    v4.37.0-rc1 accepted Solution against Challenge across Lean's default
+    kernel, con-ron, and NanoDa, and the theorem depends only on propext,
+    Classical.choice, and Quot.sound. No human mathematical line-by-line
+    review has been done.
 
 alignment:
   namespace: "Erdos482"
@@ -119,5 +159,6 @@ alignment:
       note: "Statement identical to the formal-conjectures declaration of the same name."
 
 acknowledgements: >-
-  Mathlib; google-deepmind/formal-conjectures for the statement; Thomas Bloom's
-  erdosproblems.com.
+  Mathlib; Thomas Stoll; google-deepmind/formal-conjectures for the statement;
+  Thomas Bloom's erdosproblems.com; gotrevor/lean-gallery and plby/lean-proofs
+  for related formalizations.

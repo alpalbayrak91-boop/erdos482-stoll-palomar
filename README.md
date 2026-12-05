@@ -22,6 +22,21 @@ The statement is `Erdos482.erdos_482.variants.stoll_explicit` of
 where it is stated without proof. The definition `generalRecurrence` and the statement are
 copied verbatim.
 
+## Related Lean 4 formalizations
+
+- [`gotrevor/lean-gallery`](https://github.com/gotrevor/lean-gallery/blob/main/LeanGallery/NumberTheory/Erdos482/General/Thm13Closed.lean)
+  previously proved Stoll's Theorem 1.3 in Lean 4 (`thm13_closed`, `thm13_digits`, and
+  `digit_recon`), formulated for $n \ge 1$ using 1-indexed recurrence gaps
+  `gu(2n) - g * gu(2n - 2)` (where `gu m = u_{m+1}`) and Mathlib's `Real.digits`, rather than
+  the 0-indexed floor-difference declaration $\lfloor t g^n \rfloor - g \lfloor t g^n / g \rfloor$
+  ($n \ge 0$) of `google-deepmind/formal-conjectures` proved here.
+- [`plby/lean-proofs`](https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos482.lean)
+  previously formalized the original $\sqrt 2$ Graham–Pollak recurrence and Stoll's binary
+  ($g = 2$) specialization (`stollBinary` for $1 \le t < 2$).
+- Neither the general existence statement `stoll_general`, the binary construction
+  `binary_explicit`, nor the original $\sqrt 2$ sequence in `formal-conjectures` is formalized
+  in this repository.
+
 ## Layout
 
 - `Challenge.lean`: the definition and the statement, with `sorry`. This is the part to audit.
