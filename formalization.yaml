@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 482: Stoll's explicit base-g construction"
+  description: >-
+    Erdős Problem 482 concerns the Graham-Pollak recurrence whose even-index
+    differences read off the binary digits of sqrt 2. Stoll (2005, Theorem
+    1.3) gave, for every base g >= 2 and every normalized real t in [1, g),
+    explicit coefficients a = g/((g-1)(t+g)) and b = (g-1)(t+g) such that the
+    differences u_{2n+2} - g u_{2n} of the two-step floor recurrence are the
+    base-g digits of t, for every parameter -1/g <= epsilon < (g+1)(g-2)/g.
+    This project proves that theorem in Lean 4 with Mathlib.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11B37"]
+
+sources:
+  - title: "On families of nonlinear recurrences related to digits"
+    authors:
+      - "Thomas Stoll"
+    id: "J. Integer Seq. 8 (2005), Article 05.3.2"
+    type: "article"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 1.3 of this paper is the statement proved here. The Lean proof
+      (induction on the even indices, with the odd step pinned by floor
+      bounds and the geometric sum of powers of g) was written independently
+      and has not been compared line by line with the published argument.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "FormalConjectures/ErdosProblems/482.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/482.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      The definition generalRecurrence and the statement of
+      Erdos482.erdos_482.variants.stoll_explicit are copied verbatim from this
+      file, where the theorem is stated without proof.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 482"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/482"
+    type: "web page"
+    relationship: "background"
+    note: >-
+      Problem statement and references to the work of Graham and Pollak and
+      of Stoll.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved: Stoll's Theorem 1.3 as stated in formal-conjectures (for every
+    g >= 2, 1 <= t < g and -1/g <= epsilon < (g+1)(g-2)/g, with the explicit
+    a and b, the even-index differences equal the base-g digit
+    floor(t g^n) - g floor(t g^n / g) for every n). Not formalized here: the
+    existence statement stoll_general, the binary construction and the
+    original sqrt 2 problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google)"]
+      framework: "Claude Code and Google Antigravity"
+      tool_setup: >-
+        AI coding agents wrote all Lean source and iterated against the Lean
+        compiler; a Claude Code agent then moved the proof to this repository
+        in the Palomar layout and rebuilt it with Lean v4.37.0-rc1. No human
+        edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human asked the agents to work on formal proofs of solved
+        statements in formal-conjectures. The choice of this statement, the
+        proof and the code are the agents'.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was produced by AI agents and checked by Lean. The human author
+    directed the work and is responsible for this repository, but has not
+    independently reviewed the mathematics line by line.
+
+fidelity:
+  divergences: >-
+    None: the definition and the statement are verbatim from formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were compared textually with formal-conjectures at the commit
+    cited above. The theorem depends only on propext, Classical.choice and
+    Quot.sound. No human mathematical review has been done.
+
+alignment:
+  namespace: "Erdos482"
+  statements:
+    - source: "Stoll (2005), Theorem 1.3, as stated in formal-conjectures"
+      lean: "Erdos482.erdos_482.variants.stoll_explicit"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement; Thomas Bloom's
+  erdosproblems.com.
