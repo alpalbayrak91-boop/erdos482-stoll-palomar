@@ -12,7 +12,10 @@ $-1/g \le \varepsilon < (g+1)(g-2)/g$ and every $n \ge 0$,
 
 $$u_{2n+2} - g\,u_{2n} = \lfloor t g^n \rfloor - g \lfloor t g^{n-1} \rfloor ,$$
 
-the $n$-th base-$g$ digit of $t$. This repository contains a machine-checked proof.
+the $n$-th base-$g$ digit of $t$ (counted from zero, so $n = 0$ gives the leading digit; at
+$n = 0$ the exponent $n-1$ is the real exponent $-1$, so the second floor is $\lfloor t/g \rfloor = 0$).
+When $t$ has two base-$g$ expansions, the floor formula gives the terminating one, for example
+$g = 2$, $t = 1$ gives the digits $1, 0, 0, \ldots$. This repository contains a machine-checked proof.
 
 The statement is `Erdos482.erdos_482.variants.stoll_explicit` of
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/482.lean),
@@ -30,7 +33,7 @@ copied verbatim.
 ## The argument
 
 By induction on $n$, $u_{2n} = \lfloor t g^{n-1} \rfloor + g^n$ (with $\lfloor t/g \rfloor = 0$
-at $n = 0$). Given this, the odd term is pinned to $u_{2n+1} = 1 + g + \cdots + g^{n-1}$ by the
+at $n = 0$). Given this, the odd term is pinned to $u_{2n+1} = 1 + g + \cdots + g^{n-1}$ (the empty sum $0$ at $n = 0$) by the
 two floor bounds, which is where the range of $\varepsilon$ is used; then
 $b\,(u_{2n+1} + 1/(g-1)) = (t+g) g^n$, so $u_{2n+2} = \lfloor t g^n \rfloor + g^{n+1}$. The
 difference formula follows.

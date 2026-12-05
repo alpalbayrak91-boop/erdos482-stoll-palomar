@@ -36,6 +36,10 @@ $-1/g \le \varepsilon < (g+1)(g-2)/g$ gives the base-$g$ digits of $t$ as the di
 $u_{2n+2} - g\,u_{2n}$. This is `Erdos482.erdos_482.variants.stoll_explicit` of
 `google-deepmind/formal-conjectures`.
 
+The sequence is indexed from zero, so the difference at $2n+2$ and $2n$ gives digit $n$,
+including the leading digit at $n=0$. The floor difference uses the terminating expansion
+when $t$ has two base-$g$ expansions.
+
 [St05] T. Stoll, *On families of nonlinear recurrences related to digits*, J. Integer Seq. 8
 (2005), Article 05.3.2. -/
 theorem erdos_482.variants.stoll_explicit (g : ℕ) (hg : 2 ≤ g) (t : ℝ)
